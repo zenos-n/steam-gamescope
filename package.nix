@@ -3,7 +3,7 @@
 , xvfb-run, makeFontsConf, dejavu_fonts, gobject-introspection, hicolor-icon-theme }:
 let
   desktopGamescope = (gamescope.override { enableWsi = true; }).overrideAttrs (old: {
-    patches = (old.patches or []) ++ [ ./patches/gnome-hdr10.patch ./patches/wayland-unfocused-refresh.patch ];
+    patches = (old.patches or []) ++ [ (if lib.versionAtLeast gamescope.version "3.17" then ./patches/gnome-hdr10-3.17.patch else ./patches/gnome-hdr10.patch) ./patches/wayland-unfocused-refresh.patch ];
   });
   python = python3.withPackages (p: [ p.pygobject3 p.xlib ]);
 in
